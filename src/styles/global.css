@@ -170,3 +170,13 @@
 @media(max-width:680px){
   .local-intro-grid{grid-template-columns:1fr;gap:24px}
 }
+
+/* Hero mobile — enquadramento da foto preenchendo o contorno, sem vazamentos. */
+@media(max-width:680px){
+  .hero-mobile-photo{
+    object-fit:cover;
+    object-position:center center;
+    border-radius:38px 18px 38px 18px;
+    box-shadow:0 16px 30px rgba(16,43,82,.16);
+  }
+}
