@@ -86,7 +86,7 @@ export function SolarCalculatorSection() {
     setStatus('Identificando sua localização e consultando os dados solares regionais...')
 
     try {
-      const consumption = Number(values.inputMode === 'invoice' ? values.invoiceConsumption : values.consumption)
+      const consumption = Number(values.inputMode === 'invoice' || values.inputMode === 'bill' ? values.invoiceConsumption : values.consumption)
       const bill = Number(values.inputMode === 'invoice' ? values.invoiceBill : values.bill)
       if (values.inputMode === 'bill' && (!consumption || consumption <= 0)) {
         setResult({ insufficient: true, bill })
