@@ -24,10 +24,13 @@ export function SeoHead({ path }) {
     setMeta('og:description', seo.description, true)
     setMeta('og:site_name', 'M&D Energia Solar', true)
     setMeta('og:image', absoluteUrl(seo.image), true)
+    setMeta('og:image:type', seo.image.toLowerCase().endsWith('.png') ? 'image/png' : seo.image.toLowerCase().endsWith('.webp') ? 'image/webp' : 'image/jpeg', true)
+    setMeta('og:image:alt', `M&D Energia Solar — ${seo.title}`, true)
     setMeta('twitter:card', 'summary_large_image')
     setMeta('twitter:title', seo.title)
     setMeta('twitter:description', seo.description)
     setMeta('twitter:image', absoluteUrl(seo.image))
+    setMeta('twitter:image:alt', `M&D Energia Solar — ${seo.title}`)
     let canonical = document.head.querySelector('link[rel="canonical"]')
     if (SITE_ORIGIN) {
       if (!canonical) {

@@ -1,10 +1,10 @@
-export const SITE_ORIGIN = import.meta.env.VITE_SITE_ORIGIN || ''
+export const SITE_ORIGIN = import.meta.env.VITE_SITE_ORIGIN || 'https://medenergiasolar.vercel.app'
 
 export const seoByPath = {
   '/': {
     title: 'Energia Solar em SC e MS | M&D Energia Solar',
     description: 'Projetos e instalação de energia solar em Campos Novos-SC e Nova Alvorada do Sul-MS. Avalie seu consumo e solicite uma proposta.',
-    image: '/assets/hero-1672.webp',
+    image: '/assets/og-share.jpg',
     type: 'website'
   },
   '/energia-solar-campos-novos-sc': {
