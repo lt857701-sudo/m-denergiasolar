@@ -10,11 +10,12 @@
     "postbuild": "node scripts/prerender.mjs"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@vitejs/plugin-react": "latest",
-    "vite": "latest",
+    "gsap": "^3.15.1",
+    "lucide-react": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "lucide-react": "latest"
-  },
-  "devDependencies": {}
+    "vite": "latest"
+  }
 }

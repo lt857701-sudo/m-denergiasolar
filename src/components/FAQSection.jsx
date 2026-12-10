@@ -20,5 +20,5 @@ export function FAQSection({ items = faqs, local = false }) {
     return () => script.remove()
   }, [items, local])
 
-  return <section className="section faq-section" id="faq"><div className="shell"><SectionTitle eyebrow="Dúvidas frequentes" title="Informação clara antes de decidir" text="Veja as respostas para as perguntas que costumam aparecer no início de um projeto solar."/><div className="faq-grid">{items.map(item => <details className="faq-item" key={item.question}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div></div></section>
+  return <section className="section faq-section" id="faq"><div className="shell"><SectionTitle eyebrow="Dúvidas frequentes" title="Informação clara antes de decidir" text="Veja as respostas para as perguntas que costumam aparecer no início de um projeto solar."/><div className="faq-grid">{items.map(item => <details className="faq-item" key={item.question}><summary><span>{item.question}</span></summary><p>{item.answer}</p></details>)}</div></div></section>
 }

@@ -5,7 +5,10 @@ export default defineConfig({
   plugins: [react()],
   server: {
     strictPort: true,
-    allowedHosts: ['4173-inhifsj6io4d3mikectom-e1b2694b.us5.manus.computer'],
+    allowedHosts: [
+      '4173-inhifsj6io4d3mikectom-e1b2694b.us5.manus.computer',
+      '4173-i286wyio6tr6u6onfb94r-26bbfde3.us5.manus.computer'
+    ],
     proxy: {
       '/api/pvgis': {
         target: 'https://re.jrc.ec.europa.eu',
