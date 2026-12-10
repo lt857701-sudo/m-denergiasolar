@@ -6,9 +6,39 @@
     <meta name="theme-color" content="#102b52" />
     <meta name="description" content="Projetos e instalação de energia solar em Campos Novos-SC e Nova Alvorada do Sul-MS. Avalie seu consumo e solicite uma proposta." />
     <title>Energia Solar em SC e MS | M&D Energia Solar</title>
+    <style>
+      #initial-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#fff;opacity:1;visibility:visible;transition:opacity .24s ease,visibility .24s ease}
+      #initial-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+      .initial-loader__content{display:grid;justify-items:center;gap:24px}
+      .initial-loader__logo{display:block;width:112px;height:112px;object-fit:contain}
+      .initial-loader__track{width:168px;height:3px;overflow:hidden;border-radius:2px;background:#dfe6ef}
+      .initial-loader__bar{display:block;width:38%;height:100%;border-radius:inherit;background:#f5bd32;animation:initial-loader-progress 1.15s cubic-bezier(.22,1,.36,1) infinite}
+      .initial-loader__sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+      @keyframes initial-loader-progress{from{transform:translateX(-115%)}to{transform:translateX(380%)}}
+      @media(prefers-reduced-motion:reduce){#initial-loader{transition:none}.initial-loader__bar{width:44%;animation:none;transform:translateX(64%)}}
+    </style>
   </head>
   <body>
+    <div id="initial-loader" role="status" aria-live="polite" aria-label="Carregando M&D Energia Solar">
+      <div class="initial-loader__content">
+        <img class="initial-loader__logo" src="/assets/logo-160.webp" alt="" width="112" height="112" />
+        <span class="initial-loader__track" aria-hidden="true"><span class="initial-loader__bar"></span></span>
+        <span class="initial-loader__sr-only">Carregando o site</span>
+      </div>
+    </div>
     <div id="root"><noscript><main><h1>Energia solar para sua casa, empresa ou propriedade rural</h1><p>Projetos e instalação de energia solar em Campos Novos-SC e Nova Alvorada do Sul-MS.</p><a href="/contato">Solicitar avaliação</a></main></noscript></div>
+    <script>
+      const initialLoader = document.getElementById('initial-loader')
+      let initialLoaderDismissed = false
+      function dismissInitialLoader() {
+        if (!initialLoader || initialLoaderDismissed) return
+        initialLoaderDismissed = true
+        initialLoader.classList.add('is-hidden')
+        window.setTimeout(() => initialLoader.remove(), 260)
+      }
+      window.addEventListener('load', () => window.setTimeout(dismissInitialLoader, 120), { once: true })
+      window.setTimeout(dismissInitialLoader, 10000)
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
