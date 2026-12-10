@@ -6,8 +6,7 @@ Site institucional da M&D Energia Solar, agora organizado como uma aplicação R
 
 ```text
 .
-├── .agents/skills/unslop/   # Skill de refinamento visual instalada no projeto
-├── legacy/                  # Versão monolítica anterior preservada para referência
+├── .agents/skills/          # Skills de refinamento visual instaladas no projeto
 ├── public/assets/           # Imagens, logo e demais arquivos públicos
 ├── src/
 │   ├── app/                 # Composição da aplicação e roteamento
@@ -34,4 +33,4 @@ npm run dev
 npm run build
 ```
 
-A versão anterior não foi apagada: está em `legacy/index-monolith.html` para comparação e migração incremental das funcionalidades mais avançadas do simulador.
+O site é publicado como uma aplicação React/Vite. O build gera os arquivos otimizados em `dist/`, incluindo as páginas prerenderizadas para SEO.
