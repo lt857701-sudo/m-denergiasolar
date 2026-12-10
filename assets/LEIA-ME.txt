@@ -1,0 +1,51 @@
+IMAGENS DA HERO — M&D ENERGIA SOLAR
+===================================
+
+A hero usa as versões otimizadas geradas a partir de `hero2.png`
+(técnico no telhado, polegar para cima, assunto à direita).
+
+ARQUIVO ORIGINAL (não é usado direto pela página)
+  hero2.png        -> 1672x941 (2,4 MB), imagem master
+  hero1.png        -> master antiga, mantida apenas como backup
+  hero3.png        -> alternativa não usada
+
+DESKTOP / TABLET (usadas a partir de 769px)
+  hero-800.webp    800x450       ~63 KB
+  hero-1200.webp   1200x676     ~110 KB
+  hero-1672.webp   1672x941     ~170 KB
+  hero-800.jpg     800x450       ~84 KB   (fallback)
+  hero-1200.jpg    1200x676     ~162 KB   (fallback)
+  hero-1672.jpg    1672x941     ~270 KB   (fallback / src do <img>)
+
+MOBILE (recorte quadrado à direita, até 768px)
+  hero-mobile-480.webp    480x480     ~40 KB
+  hero-mobile-800.webp    800x800     ~80 KB
+  hero-mobile-941.webp    941x941    ~100 KB
+  hero-mobile-480.jpg     480x480     ~52 KB   (fallback)
+  hero-mobile-800.jpg     800x800    ~117 KB   (fallback)
+  hero-mobile-941.jpg     941x941    ~151 KB   (fallback)
+
+O HTML já escolhe o tamanho certo via srcset/sizes — não precisa mudar nada.
+
+LOGO
+  logo.webp        -> 1200x1200, original com margem branca
+  logo-160.webp    -> 160x160, usado no header (com srcset para 320)
+  logo-320.webp    -> 320x320, versão 2x
+  logo-160.png / logo-320.png -> mesmo logo em PNG (reserva)
+
+PARA TROCAR A FOTO
+1. Substitua `hero2.png` pela nova imagem (de preferência a partir de 1600px
+   de largura, com o assunto mais para a DIREITA: o texto fica à esquerda).
+2. Gere novamente as versões com o script abaixo (requer Python + Pillow):
+
+   python -c "from PIL import Image; import os; s=Image.open('assets/hero2.png').convert('RGB');
+   def sv(i,b,ws):
+     [i.resize((w,round(i.height*w/i.width)),Image.LANCZOS).save(f'assets/{b}-{w}.webp','WEBP',quality=82,method=6) for w in ws];
+     [i.resize((w,round(i.height*w/i.width)),Image.LANCZOS).save(f'assets/{b}-{w}.jpg','JPEG',quality=82,optimize=True,progressive=True) for w in ws]
+   sv(s,'hero',[800,1200,1672]); m=s.crop((s.width-s.height,0,s.width,s.height)); sv(m,'hero-mobile',[480,800,941])"
+3. Se a largura máxima da nova imagem for diferente de 1672, ajuste os
+   números nos `srcset` e no `width/height` do <img> em index.html.
+
+ENQUANTO AS IMAGENS NÃO EXISTIREM
+  A hero mostra um fundo gráfico (gradiente solar) automaticamente,
+  então o site nunca fica com imagem quebrada.
