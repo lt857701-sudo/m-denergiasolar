@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# O sitemap absoluto será gerado no build quando VITE_SITE_ORIGIN estiver configurado.
