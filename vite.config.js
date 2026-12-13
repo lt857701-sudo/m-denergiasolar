@@ -7,7 +7,8 @@ export default defineConfig({
     strictPort: true,
     allowedHosts: [
       '4173-inhifsj6io4d3mikectom-e1b2694b.us5.manus.computer',
-      '4173-i286wyio6tr6u6onfb94r-26bbfde3.us5.manus.computer'
+      '4173-i286wyio6tr6u6onfb94r-26bbfde3.us5.manus.computer',
+      '5173-iiieic751cf7vjt0tlfo0-6a53419c.us5.manus.computer'
     ],
     proxy: {
       '/api/pvgis': {

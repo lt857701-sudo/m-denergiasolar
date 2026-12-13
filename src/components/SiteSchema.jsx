@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { contactInfo } from '../data/site'
 
 export function SiteSchema() {
   useEffect(() => {
@@ -12,6 +13,16 @@ export function SiteSchema() {
       '@type': 'ProfessionalService',
       name: 'M&D Energia Solar',
       description: 'Projetos e instalação de sistemas fotovoltaicos para residências, empresas e propriedades rurais.',
+      telephone: contactInfo.phoneDisplay,
+      email: contactInfo.email,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: contactInfo.phoneDisplay,
+        email: contactInfo.email,
+        contactType: 'Atendimento ao cliente',
+        availableLanguage: 'Português',
+        url: contactInfo.whatsappUrl
+      },
       areaServed: [
         { '@type': 'City', name: 'Campos Novos', containedInPlace: { '@type': 'State', name: 'Santa Catarina' } },
         { '@type': 'City', name: 'Nova Alvorada do Sul', containedInPlace: { '@type': 'State', name: 'Mato Grosso do Sul' } }

@@ -1,3 +1,10 @@
+export const contactInfo = {
+  phoneDisplay: '+55 (49) 8849-7022',
+  phoneLink: 'tel:+554988497022',
+  whatsappUrl: 'https://wa.me/554988497022',
+  email: 'mddistribuidoradeprodutosltda@gmail.com'
+}
+
 export const navItems = [
   { label: 'Início', href: '/' },
   { label: 'Soluções', href: '/solucoes' },
@@ -12,10 +19,10 @@ export const localLinks = [
 ]
 
 export const solutions = [
-  { title: 'Residencial', text: 'Mais previsibilidade para a conta de luz e conforto para a sua casa.', image: '/assets/residencial-card-v3.webp', href: '/contato' },
-  { title: 'Comercial', text: 'Reduza custos operacionais e fortaleça o seu negócio com energia própria.', image: '/assets/comercial-card-v4.webp', href: '/contato' },
-  { title: 'Industrial', text: 'Projetos de maior escala com engenharia, segurança e acompanhamento técnico.', image: '/assets/industrial-card.webp', href: '/contato' },
-  { title: 'Rural', text: 'Energia para propriedades rurais, bombeamento, produção e expansão.', image: '/assets/rural-card.webp', href: '/contato' }
+  { title: 'Residencial', text: 'Mais previsibilidade para a conta de luz e conforto para a sua casa.', image: '/assets/solucao-residencial.webp', href: '/contato' },
+  { title: 'Comercial', text: 'Reduza custos operacionais e fortaleça o seu negócio com energia própria.', image: '/assets/solucao-comercial.webp', href: '/contato' },
+  { title: 'Industrial', text: 'Projetos de maior escala com engenharia, segurança e acompanhamento técnico.', image: '/assets/solucao-industrial.webp', href: '/contato' },
+  { title: 'Rural', text: 'Energia para propriedades rurais, bombeamento, produção e expansão.', image: '/assets/solucao-rural.webp', href: '/contato' }
 ]
 
 export const steps = [
